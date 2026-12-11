@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Family ID orders{% endblock %}
+{% block content %}
+<h1>Family ID orders</h1>
+<p>Each demo ID costs INR 45. This is a rehearsal; no money is collected.</p>
+<h2>Open an order</h2>
+{% for child in available %}
+<form method="post" action="{% url 'orders:open' child.pk %}">{% csrf_token %}
+<button type="submit">Open ID order for {{ child.school_name }}</button></form>
+{% empty %}<p>No linked children waiting for a new order.</p>{% endfor %}
+<h2>Order and receipt history</h2>
+{% for order in history %}<article><h3>{{ order.child.school_name }}</h3>
+<p>Order #{{ order.pk }} · Opened {{ order.opened_at }} · INR {{ order.price_inr }}</p>
+{% include 'orders/status.html' %}</article>
+{% empty %}<p>No orders yet.</p>{% endfor %}
+{% endblock %}

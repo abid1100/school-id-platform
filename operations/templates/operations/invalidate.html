@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Invalidate rehearsal evidence</h1><p>{{ check.kind }} · {{ check.summary }}</p><form method="post">{% csrf_token %}<label>Reason <input name="reason" maxlength="180" required></label><button>Invalidate this record</button></form>
+{% endblock %}

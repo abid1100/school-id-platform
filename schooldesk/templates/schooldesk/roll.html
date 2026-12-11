@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Add a roll{% endblock %}
+{% block content %}
+<p><a href="{% url 'schooldesk:teacher' %}">Back to my rolls</a></p><h1>Add a roll to {{ section.name }}</h1><p>Use a vacant roll number. Adding a school record does not grant a parent access or record consent.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button>Add roll</button></form>
+{% endblock %}

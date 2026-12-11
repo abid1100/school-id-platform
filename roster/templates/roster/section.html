@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Synthetic roster review{% endblock %}
+{% block content %}
+<p><a href="{% url 'schooldesk:teacher' %}">Back to teacher roll desk</a> · <a href="{% url 'shoot:teacher_list' %}">Synthetic shoot rehearsals</a></p>
+<h1>Synthetic roster review · {{ section.name }}</h1>
+<p>Roll claim forms received: {{ state.claim_forms }} · Distinct rolls claimed: {{ state.distinct_claims }} · Pupils with an ID form: {{ state.id_forms }}.</p>
+<p>Ready rolls: {{ state.rolls|join:", "|default:"None" }}.</p>
+<p>Gaps (held or missing): {{ state.gaps|join:", "|default:"None" }}.</p>
+<p>Only unique, currently verified claims that match enrolled rolls can be approved. Claims do not establish ID portrait permission or authorize printing or release.</p>
+<table>
+<caption>Current synthetic claim review</caption>
+<thead><tr><th scope="col">Enrolled roll</th><th scope="col">School record name</th><th scope="col">Submitted roll</th><th scope="col">Effective roll</th><th scope="col">Review</th></tr></thead>
+<tbody>{% for row in state.rows %}<tr><td>{{ row.child.roll }}</td><td>{{ row.child.school_name }}</td><td>{{ row.claim.claimed_roll|default:"—" }}</td><td>{{ row.claim.effective_roll|default:"—" }}</td><td>{{ row.issue|default:"Ready" }}{% if row.claim %} · <a href="{% url 'roster:correct' section.pk row.child.pk %}">Correct claim for enrolled roll {{ row.child.roll }}</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="5">No enrolled rolls.</td></tr>{% endfor %}</tbody>
+</table>
+<h2>Rehearsal approval</h2>
+{% if state.current %}<p>Approved for synthetic rehearsal: {{ state.approval.rolls|length }} roll{{ state.approval.rolls|length|pluralize }}.</p>
+{% elif state.approval %}<p role="status">Approval is stale. Review and approve the current roster before preparing another class rehearsal.</p>
+{% else %}<p>Roster awaiting approval.</p>{% endif %}
+{% if state.approval.note %}<p>Last approval decision: {{ state.approval.note }}</p>{% endif %}
+{% if not state.current and state.rolls or form.errors %}<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Approve resolved synthetic rolls</button></form>{% endif %}
+{% if form.non_field_errors %}<p><a href="{% url 'roster:section' section.pk %}">Reopen current roster</a></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Private ID form{% endblock %}
+{% block content %}
+<section class="sheet narrow"><span class="kicker">Student details</span>{% if siblings %}<p><a href="{% url 'schooldesk:parent' %}">Choose another child</a></p>{% endif %}
+<h1>School ID form</h1><p class="identity"><strong>{{ child.school_name }}</strong><br>Class / section: {{ child.section.name }} · Roll {{ child.roll }}</p>
+<p>Permission is for the school ID only. You can save the name without agreeing to a photo.</p>
+{% if conflict %}<p role="alert">{{ form.id_consent.errors.as_text }}</p><a href="{% url 'schooldesk:child' child.pk %}">Reopen the current form</a>
+{% else %}{% if previous %}<p>Last saved: {{ previous.submitted_at }}. ID permission: {{ previous.id_consent|yesno:'Granted,Not granted' }}.</p>{% else %}<p>Not submitted yet.</p>{% endif %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save ID form</button></form>{% endif %}{% if can_claim %}<p><a href="{% url 'roster:claim' child.pk %}">Review roll number</a></p>{% endif %}</section>
+{% endblock %}

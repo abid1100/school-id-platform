@@ -1,0 +1,6 @@
+<form method="post" action="{% url 'shoot:tap' session.pk %}">
+  {% csrf_token %}<input type="hidden" name="token" value="{{ action.token }}">
+  <input type="hidden" name="revision" value="{{ session.revision|stringformat:'d' }}">
+  {% if roll %}<input type="hidden" name="roll" value="{{ roll|stringformat:'d' }}">{% endif %}
+  <button type="submit" name="action" value="{{ action.value }}">{{ action.label }}{% if roll %} · roll {{ roll }}{% endif %}</button>
+</form>

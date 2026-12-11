@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Synthetic shoot sessions{% endblock %}
+{% block content %}
+{% if studio %}<p><a href="{% url 'operations:studio' %}">Studio desk</a></p>{% else %}<p><a href="{% url 'operations:photographer' %}">Photographer desk</a></p>{% endif %}
+<h1>Synthetic rehearsal · {% if studio %}Studio sessions{% else %}Tablet sessions{% endif %}</h1>
+<ul>{% for session in sessions %}<li>
+{% if studio %}<a href="{% url 'shoot:studio_session' session.pk %}">{% else %}<a href="{% url 'shoot:capture_session' session.pk %}">{% endif %}{{ session.scope.section.name }} · session {{ session.pk }}</a>
+— {{ session.roster|length }} rolls · {% if session.ended_ms is not None %}Ended{% elif session.started_ms is not None %}In progress{% else %}Ready for photographer{% endif %}
+</li>{% empty %}<li>No rehearsals assigned to you.</li>{% endfor %}</ul>
+{% endblock %}

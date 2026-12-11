@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Teacher roll desk{% endblock %}
+{% block content %}
+<header class="pagehead"><span class="kicker">Teacher</span><h1>My section rolls</h1><p>Only sections assigned to you by your vice principal appear here.</p></header><div class="workgrid">
+<section class="sheet"><p><a href="{% url 'shoot:teacher_list' %}">Prepare a synthetic shoot roster</a></p>
+{% for section in sections %}<h2>{{ section.name }}</h2><p><a href="{% url 'roster:section' section.pk %}">Review synthetic roster for {{ section.name }}</a></p><table><caption>{{ section.name }} roll</caption><thead><tr><th scope="col">Roll</th><th scope="col">School record name</th></tr></thead><tbody>
+{% for child in section.children.all %}<tr><td>{{ child.roll }}</td><td>{{ child.school_name }}</td></tr>{% empty %}<tr><td colspan="2">No rolls added.</td></tr>{% endfor %}</tbody></table><p><a href="{% url 'schooldesk:add_roll' section.pk %}">Add a roll to {{ section.name }}</a></p>{% empty %}<p>No section assigned.</p>{% endfor %}
+</section><section class="sheet"><h2>Request a section</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button>Request VP approval</button></form>
+<ul>{% for item in requests %}<li>{{ item.section.name }} — awaiting VP approval</li>{% endfor %}</ul>
+</section></div>{% endblock %}

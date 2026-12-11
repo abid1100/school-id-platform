@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Synthetic tablet shoot{% endblock %}
+{% block content %}
+<p><a href="{% url 'shoot:capture_list' %}">All assigned tablet sessions</a></p>
+<h1>Synthetic rehearsal · {{ session.scope.section.name }}</h1>
+<p>Tablet session {{ session.pk }} · {{ session.scope.capture_assignment.code }} · {{ session.get_roster_source_display }}.</p>
+<p>Tap the actual roll, not its position in the queue. Retake appends a correction and removes the old capture window from matching. End only after resolving the active roll.</p>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if clock_uncertain %}<p role="alert">The tablet clock moved backwards. Candidate matching for this rehearsal will be held.</p>{% endif %}
+{% if head %}{% include 'shoot/tap_form.html' with action=head %}{% elif session.ended_ms is not None %}<p>Session ended. The tablet log cannot be changed.</p>{% else %}<p>Active roll: {{ session.active_roll }}</p>{% endif %}
+<table><caption>Confirmed rehearsal roll list</caption><thead><tr><th scope="col">Roll</th><th scope="col">Tablet status</th><th scope="col">Actions</th></tr></thead><tbody>
+{% for row in rows %}<tr><th scope="row">{{ row.roll }}</th><td>{{ row.state }}</td><td>
+{% for action in row.actions %}{% include 'shoot/tap_form.html' with roll=row.roll %}{% empty %}—{% endfor %}</td></tr>{% endfor %}
+</tbody></table>
+<h2>Append-only tablet log</h2>
+<ol>{% for event in events %}<li>{{ event.get_action_display }}{% if event.roll is not None %} · roll {{ event.roll }}{% endif %} · {{ event.time_ms|stringformat:"d" }} ms UTC epoch</li>{% empty %}<li>Nothing logged yet.</li>{% endfor %}</ol>
+{% endblock %}

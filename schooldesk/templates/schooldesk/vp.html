@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Section administration{% endblock %}
+{% block content %}
+<header class="pagehead"><span class="kicker">Vice principal</span><h1>Section administration</h1>
+<p>{{ request.membership.school.name }} · Vice principal</p></header><div class="workgrid">
+<section class="sheet"><h2>Teacher requests</h2>
+<p>Confirm the named teacher and section against the school record before approving access to the roll.</p>
+<ul>{% for item in requests %}<li>{{ item.teacher.get_username }} — {{ item.section.name }}
+<form method="post" action="{% url 'schooldesk:approve' item.pk %}">{% csrf_token %}<button>Approve {{ item.teacher.get_username }} for {{ item.section.name }}</button></form></li>
+{% empty %}<li>No requests awaiting approval.</li>{% endfor %}</ul>
+</section><section class="sheet"><h2>School sections</h2><ul>{% for section in sections %}<li>{{ section.name }} — {% if section.teacher_is_current %}{{ section.teacher.get_username }}{% elif section.teacher_id %}Assignment needs review{% else %}Unassigned{% endif %}</li>{% empty %}<li>No sections yet.</li>{% endfor %}</ul>
+</section><section class="sheet"><h2>Private guardian verification</h2><p>Confirm the guardian privately against the school record before linking their account. Linking does not grant ID permission.</p>
+{% for section in sections %}<h3>{{ section.name }}</h3><ul>{% for child in section.children.all %}<li><a href="{% url 'schooldesk:guardian' child.pk %}">{{ child.school_name }} · Roll {{ child.roll }}</a> — {% if child.parent_id %}Linked{% else %}Not linked{% endif %}</li>{% empty %}<li>No children in this section.</li>{% endfor %}</ul>{% endfor %}
+</section><section class="sheet"><h2>Create a section</h2><form method="post">{% csrf_token %}{{ form.as_p }}<button>Create section</button></form>
+</section></div>{% endblock %}

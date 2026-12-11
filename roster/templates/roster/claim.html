@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{% if teacher %}Correct synthetic roll claim{% else %}Private synthetic roll claim{% endif %}{% endblock %}
+{% block content %}
+{% if teacher %}<p><a href="{% url 'roster:section' child.section_id %}">Back to synthetic roster</a></p>{% else %}<p><a href="{% url 'schooldesk:parent' %}">Back to my linked children</a></p>{% endif %}
+<h1>{% if teacher %}Correct synthetic roll claim{% else %}Private synthetic roll claim{% endif %} · {{ child.school_name }}</h1>
+<p>{{ child.section.name }} · Enrolled roll: {{ child.roll }}.</p>
+{% if claim %}<p>Submitted roll: {{ claim.claimed_roll }}{% if claim.corrected_roll is not None %} · Teacher-corrected roll: {{ claim.corrected_roll }}{% endif %}.</p>{% endif %}
+<p>{% if teacher %}This corrects only the claim. The enrolled roll, ID form, payment and portrait records are not changed.{% else %}Only school staff assigned to the class review claims. This does not submit an ID form, grant portrait permission, or change a payment. A new submission replaces any teacher correction on this claim.{% endif %}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">{% if teacher %}Save synthetic correction{% else %}Submit synthetic roll claim{% endif %}</button></form>
+{% if form.non_field_errors %}<p><a href="{{ request.path }}">Reopen the current page</a></p>{% endif %}
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Rehearsal result: {{ equipment }}</h1><ul>{% for b in blockers %}<li>{{ b }}</li>{% empty %}<li>No missing rehearsal items for this profile.</li>{% endfor %}</ul><p>This is not a release authorization.</p><form method="post">{% csrf_token %}<button>Record this result</button></form>
+{% endblock %}

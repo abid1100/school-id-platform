@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Synthetic candidate report{% endblock %}
+{% block content %}
+<p><a href="{% url 'shoot:studio_session' session.pk %}">Back to the synthetic manifest desk</a></p>
+<h1>Synthetic rehearsal · Candidate report {{ record.pk }}</h1>
+<p>{{ session.scope.section.name }} · session {{ session.pk }}. Candidate IDs are based on time only, not confirmed identity. Nothing is approved for printing or release.</p>
+{% if record.result.clock_uncertain %}<p role="alert">The tablet clock moved backwards. No frames were assigned.</p>{% endif %}
+<table><caption>Snapshotted rehearsal roster</caption><thead><tr><th scope="col">Roll</th><th scope="col">Candidate IDs</th><th scope="col">Disposition</th></tr></thead><tbody>
+{% for row in record.result.rows %}<tr><th scope="row">{{ row.roll }}</th><td>{{ row.frames|join:", "|default:"—" }}</td><td>{{ row.note }}</td></tr>{% endfor %}
+</tbody></table>
+{% if record.result.reviewed_sets %}<h2>Studio-reviewed portrait sets</h2><p>Appearance versus timing. A disagreement requires manual review, never automatic reassignment.</p><ul>{% for s in record.result.reviewed_sets %}<li>Set {{ s.number|default:'held' }}: {{ s.frames|join:', ' }} — {% if s.conflict %}Needs manual review{% else %}Timing agrees; candidate only{% endif %}</li>{% endfor %}</ul>{% endif %}
+<h2>Select a candidate portrait</h2><form method="post" action="{% url 'printjobs:select' record.pk %}">{% csrf_token %}<label>Roll <input type="number" min="1" name="roll" required></label> <label>Frame ID <input name="frame" required maxlength="64"></label> <button>Save candidate</button></form>
+<ul>{% for pick in record.portraitselection_set.all %}<li>Roll {{ pick.roll }}: {{ pick.frame }}</li>{% endfor %}</ul>
+<h2>Held frame IDs</h2>
+<ul>{% for hold in record.result.holds %}<li>{{ hold.id }} — {% if hold.reason == 'missing_time' %}Missing time{% elif hold.reason == 'uncertain_boundary' %}Uncertain window boundary{% elif hold.reason == 'outside_window' %}Outside usable capture windows{% else %}{{ hold.reason }}{% endif %}</li>{% empty %}<li>No held frames.</li>{% endfor %}</ul>
+{% endblock %}

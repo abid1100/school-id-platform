@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Synthetic shoot setup{% endblock %}
+{% block content %}
+<p><a href="/work/ops/">Operations desk</a></p>
+<h1>Synthetic rehearsal · Shoot setup</h1>
+<p>Pair two existing staff assignments with a section that has a current class teacher. This does not approve a teacher request or grant access to other sections.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Set rehearsal scope</button></form>
+<h2>Current scopes</h2>
+<ul>{% for scope in scopes %}<li>{{ scope.section.name }} — capture {{ scope.capture_assignment.code }} / studio {{ scope.studio_assignment.code }}</li>{% empty %}<li>No rehearsal scopes configured.</li>{% endfor %}</ul>
+{% endblock %}

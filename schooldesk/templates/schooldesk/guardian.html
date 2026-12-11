@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Private guardian verification{% endblock %}
+{% block content %}
+<a href="{% url 'schooldesk:vp' %}">Back to section administration</a>
+<h1>Verify guardian for {{ child.school_name }}</h1>
+<p>{{ request.membership.school.name }} · {{ child.section.name }} · Roll {{ child.roll }}</p>
+{% if child.parent_id %}<p>Already linked. If the link is incorrect, request separate resolution through the school. This desk cannot transfer it.</p>{% endif %}
+<p>Privately check the guardian against the school record and confirm the account name with them. Do not upload identity documents. This link does not grant photo or print permission.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Save verified guardian link</button></form>
+{% endblock %}

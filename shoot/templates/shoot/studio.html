@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Synthetic manifest upload{% endblock %}
+{% block content %}
+<p><a href="{% url 'shoot:studio_list' %}">All assigned studio sessions</a></p>
+<h1>Synthetic rehearsal · Upload a manifest</h1>
+<p>{{ session.scope.section.name }} · session {{ session.pk }} · {{ session.scope.studio_assignment.code }}.</p>
+<p>No images or paths. Upload only fictional IDs and calibrated UTC epoch milliseconds for this session; timing suggests candidates, not confirmed identity.</p>
+{% if form.non_field_errors %}{{ form.non_field_errors }}{% endif %}
+{% if session.ended_ms is not None %}
+<p>For the local SFace studio, open <strong>Start SFace Studio.cmd</strong> in the project, select one class folder and choose <strong>Export timing manifest</strong>. Upload that JSON here, not the private reviewed sets. For the command-line EXIF importer, run <code>.venv/Scripts/python.exe -B -m studio_import --help</code> at the studio. Select JSON below and upload only the manifest for this assigned session. Keep the JPEGs and the import diagnostics local; a null time means the frame was held.</p>
+<p>CSV header: <code>id,time_ms</code>. JSON: an array of objects with those fields. ID characters: A–Z, a–z, 0–9, underscore and hyphen. Leave a missing time blank in CSV or null/omitted in JSON. Limit: 32 KiB and 300 rows.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+<p>{{ form.format.errors }}{{ form.format.label_tag }} {{ form.format }}</p>
+<p>{{ form.manifest.errors }}{{ form.manifest.label_tag }} {{ form.manifest }}</p>
+<button type="submit">Upload synthetic manifest</button></form>
+<h2>Tablet timing reference</h2>
+{% if clock_uncertain %}<p>Clock order is uncertain. All frames will be held.</p>{% endif %}
+<p>Use a timestamp strictly between a roll’s start and end for a mock candidate. Boundary and out-of-window frames are held.</p>
+<ul>{% for window in windows %}<li>Roll {{ window.roll }}: {{ window.start_ms|stringformat:"d" }} to {{ window.end_ms|stringformat:"d" }} ms</li>{% empty %}<li>No usable completed windows.</li>{% endfor %}</ul>
+<h2>Saved rehearsal reports</h2>
+<ul>{% for record in manifests %}<li><a href="{% url 'shoot:report' session.pk record.pk %}">Synthetic report {{ record.pk }}</a></li>{% empty %}<li>No manifest reports yet.</li>{% endfor %}</ul>
+{% else %}<p>Manifest upload opens after the photographer ends the tablet session.</p>{% endif %}
+{% endblock %}

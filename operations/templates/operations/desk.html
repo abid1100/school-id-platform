@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Work desk{% endblock %}
+{% block content %}
+<header><p>Work desk · {{ school.name }}</p><h1>{{ title }}</h1><p>{{ boundary }}</p></header>
+{% if request.membership.role == 'photographer' %}<p><a href="{% url 'shoot:capture_list' %}">Synthetic shoot tablet</a></p>
+{% elif request.membership.role == 'studio' %}<p><a href="{% url 'shoot:studio_list' %}">Synthetic shoot manifests</a></p>
+{% elif request.membership.role == 'ops' %}<p><a href="{% url 'shoot:scope_list' %}">Synthetic shoot setup</a> · <a href="{% url 'operations:evidence' school.pk %}">Pilot rehearsal checklist</a></p>{% endif %}
+<section aria-labelledby="task-title"><h2 id="task-title">{{ action }}</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">{{ action }}</button></form>
+</section>
+<section aria-labelledby="history-title"><h2 id="history-title">{{ heading }}</h2>
+<ul>{% for record in history %}<li><strong>{{ record }}</strong>{% if record.status %} — {{ record.status }}{% if record.receiver_id %} (counted {{ record.counted }}){% endif %}{% endif %}<br><small>{{ record.created|date:"Y-m-d H:i T" }}</small></li>{% empty %}<li>No records yet.</li>{% endfor %}</ul>
+</section>
+{% endblock %}

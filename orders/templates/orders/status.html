@@ -1,0 +1,2 @@
+{% if order.receipt %}<p>Demo cash recorded · Receipt {{ order.receipt.pk }} · {{ order.receipt.issued_at }}</p>
+{% else %}<p>Awaiting demo receipt</p>{% endif %}

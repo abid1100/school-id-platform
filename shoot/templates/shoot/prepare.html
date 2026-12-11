@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Prepare synthetic shoot{% endblock %}
+{% block content %}
+<p><a href="{% url 'shoot:teacher_list' %}">Choose another rehearsal scope</a></p>
+<h1>Synthetic rehearsal · {{ scope.section.name }}</h1>
+<p>Capture {{ scope.capture_assignment.code }} / studio {{ scope.studio_assignment.code }}.</p>
+{% if state.current %}<p>Approved for synthetic rehearsal: {{ state.approval.rolls|length }} roll{{ state.approval.rolls|length|pluralize }}.</p>
+{% elif state.approval %}<p role="status">Approval is stale. Class roster preparation is blocked.</p>
+{% elif state.managed %}<p role="status">Roster awaiting approval. Class roster preparation is blocked.</p>
+{% else %}<p>No roll claims yet. The legacy demo class list is available for synthetic rehearsal only; it is not a roster approval.</p>{% endif %}
+<p><a href="{% url 'roster:section' scope.section_id %}">Review synthetic roster and gaps</a></p>
+{% if state.current or not state.managed %}<p>Available demo class rolls: {{ rolls|join:", "|default:"None" }}{% if too_many %} (first 100 shown; too many to confirm){% endif %}.</p>{% endif %}
+<p>Confirm the available demo class rolls or enter a separate, explicitly synthetic list. Only roll numbers are snapshotted; later edits do not affect a prepared rehearsal. Actual capture order comes from the tablet log.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Prepare synthetic rehearsal session</button></form>
+<h2>Prepared rehearsals</h2>
+<ul>{% for session in sessions %}<li>Session {{ session.pk }} · {{ session.roster|length }} rolls · {% if session.ended_ms is not None %}Ended{% elif session.started_ms is not None %}In progress{% else %}Ready for photographer{% endif %}</li>{% empty %}<li>No rehearsals prepared.</li>{% endfor %}</ul>
+{% endblock %}

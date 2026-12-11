@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}VP cash desk{% endblock %}
+{% block content %}<h1>VP cash desk</h1>
+<p>Record a synthetic cash receipt for a school ID order. Do not accept real money.</p>
+{% for order in orders %}<article><h2>Order #{{ order.pk }} · {{ order.child.school_name }}</h2>
+<p>Opened {{ order.opened_at }} · INR {{ order.price_inr }}</p>
+{% include 'orders/status.html' %}
+{% if not order.receipt %}<form method="post" action="{% url 'orders:issue' order.pk %}">{% csrf_token %}
+<button type="submit">Issue synthetic cash receipt for order #{{ order.pk }}</button></form>{% endif %}</article>
+{% empty %}<p>No school ID orders yet.</p>{% endfor %}{% endblock %}

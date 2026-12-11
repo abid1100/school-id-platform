@@ -1,0 +1,13 @@
+{
+  "tolerance_ms": 2,
+  "windows": [
+    {"roll": 1, "start_ms": 100, "end_ms": 200},
+    {"roll": 3, "start_ms": 200, "end_ms": 300},
+    {"roll": 1, "start_ms": 400, "end_ms": 450}
+  ],
+  "frames": [
+    {"id": "frame-A", "time_ms": 120}, {"id": "frame-B", "time_ms": 150},
+    {"id": "frame-C", "time_ms": 199}, {"id": "frame-D", "time_ms": 250},
+    {"id": "frame-E-retake", "time_ms": 420}, {"id": "frame-F-test", "time_ms": 350}
+  ]
+}

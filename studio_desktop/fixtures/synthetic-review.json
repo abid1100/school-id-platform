@@ -1,0 +1,31 @@
+{
+  "rows": [
+    {
+      "roll": 1,
+      "frames": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "roll": 2,
+      "frames": [
+        "D"
+      ]
+    },
+    {
+      "roll": 3,
+      "frames": []
+    }
+  ],
+  "holds": [
+    {
+      "id": "C",
+      "reason": "uncertain_boundary"
+    },
+    {
+      "id": "E",
+      "reason": "outside_window"
+    }
+  ]
+}

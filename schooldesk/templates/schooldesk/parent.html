@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Student ID form{% endblock %}
+{% block content %}
+<h1>Choose an ID form</h1><p>Select the student whose form you want to complete.</p>
+<ul>{% for child in children %}<li><a href="{% url 'schooldesk:child' child.pk %}">{{ child.school_name }} — {{ child.section.name }}</a>{% if child.guardian_proof %} · <a href="{% url 'roster:claim' child.pk %}">Private synthetic roll claim</a>{% endif %}</li>{% empty %}<li>No ID form is available. Contact your school to link the correct student.</li>{% endfor %}</ul>
+{% endblock %}
